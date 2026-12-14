@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080a10"><title>ECHO NETMETER</title>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080a10"><title>ECHO NETMETER</title><link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#080a10;--panel:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--muted:#8d96a9;--white:#f5f7ff;--cyan:#70e5ff;--violet:#a78bfa;--green:#75efbd}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#19223b 0,transparent 38%),radial-gradient(ellipse at 90% 35%,#211638 0,transparent 35%),var(--bg);color:var(--white);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 15% 0%,#19223b 0,transparent 38%),radial-gradient(ellipse at 90% 35%,#211638 0,transparent 35%),var(--bg);color:var(--white);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
 .wrap{max-width:1120px;margin:auto;padding:30px 24px 60px;position:relative}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.14em}.logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#7be8ff,#8e79ff);color:#08101b;font-size:21px;box-shadow:0 0 32px #76dfff44}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.24em;font-weight:600}.status{font-size:12px;color:var(--green);display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
 h1{font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-.045em;margin:0 0 10px}.sub{color:var(--muted);margin:0 0 28px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.glass{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:26px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 80px #0005,inset 0 1px #ffffff12}.main{padding:28px;display:flex;flex-direction:column;align-items:center;min-height:510px}.dial{width:min(100%,310px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;margin:8px auto 18px;background:conic-gradient(from 220deg,rgba(112,229,255,.95) 0deg,rgba(167,139,250,.9) 180deg,rgba(255,255,255,.08) 180deg 280deg,transparent 280deg);padding:3px;filter:drop-shadow(0 0 26px #70e5ff24)}.dial:before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#192238,#0b0e17 68%);border:1px solid #ffffff12}.dial:after{content:"";position:absolute;inset:22px;border-radius:50%;border:1px dashed #ffffff20}.dial-inner{position:relative;z-index:1;text-align:center}.speed{font-size:clamp(54px,9vw,76px);font-weight:750;letter-spacing:-.07em;line-height:1;font-variant-numeric:tabular-nums}.unit{font-size:13px;color:var(--muted);letter-spacing:.12em;margin-top:8px}.phase{color:var(--cyan);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-top:15px;min-height:18px}.start{border:0;border-radius:16px;padding:15px 36px;color:#07111c;font-weight:800;font-size:15px;letter-spacing:.04em;background:linear-gradient(110deg,#7deaff,#a99aff);box-shadow:0 8px 32px #70dfff35;cursor:pointer;transition:.2s}.start:hover{transform:translateY(-2px);filter:brightness(1.08)}.start:disabled{opacity:.55;cursor:wait;transform:none}.hint{font-size:11px;color:var(--muted);margin-top:12px;text-align:center}
@@ -11,31 +11,49 @@ h1{font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-.045em;margin
 @media(max-width:760px){.wrap{padding:22px 15px 40px}.top{margin-bottom:27px}.layout{grid-template-columns:1fr}.main{min-height:0;padding:23px 16px 25px}.dial{width:min(78vw,290px)}.metrics{display:grid;grid-template-columns:1fr 1fr;padding:13px;gap:9px}.metric{padding:13px}.metric-val{font-size:25px}.details{gap:8px}.detail{padding:13px 10px}.detail b{font-size:15px}.detail span{font-size:9px}.sub{font-size:13px}}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">ϟ</div><div>ECHO<small>NETWORK LAB</small></div></div><div class="status"><i class="dot"></i> СИСТЕМА ГОТОВА</div></header>
-<h1>Измерь свою<br><span style="background:linear-gradient(90deg,#83eaff,#b6a0ff);background-clip:text;color:transparent">скорость интернета.</span></h1><p class="sub">Тест соединения до сервера ECHO · Download · Upload · Ping · Jitter</p>
-<section class="layout"><div class="glass main"><div class="dial"><div class="dial-inner"><div class="speed" id="speed">—</div><div class="unit">МБИТ/С</div><div class="phase" id="phase">ГОТОВ К ТЕСТУ</div></div></div><button class="start" id="start">НАЧАТЬ ТЕСТ</button><div class="hint" id="hint">Измерение займёт около 15–25 секунд</div></div>
+<h1>Измерь свою<br><span style="background:linear-gradient(90deg,#83eaff,#b6a0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent">скорость интернета.</span></h1><p class="sub">Тест соединения до сервера ECHO · Download · Upload · Ping · Jitter</p>
+<section class="layout"><div class="glass main"><div class="dial"><div class="dial-inner"><div class="speed" id="speed">—</div><div class="unit">МБИТ/С</div><div class="phase" id="phase">ГОТОВ К ТЕСТУ</div></div></div><button class="start" id="start">НАЧАТЬ ТЕСТ</button><div class="hint" id="hint">Измерение займёт около 15–20 секунд</div></div>
 <div class="glass metrics">
 <div class="metric"><div class="metric-head"><span>↓ DOWNLOAD</span><span>ПРИЁМ</span></div><div class="metric-val" id="down">— <span>Мбит/с</span></div><div class="mini"><i id="downbar"></i></div></div>
 <div class="metric"><div class="metric-head"><span>↑ UPLOAD</span><span>ОТПРАВКА</span></div><div class="metric-val" id="up">— <span>Мбит/с</span></div><div class="mini"><i id="upbar"></i></div></div>
 <div class="metric"><div class="metric-head"><span>◉ PING</span><span>ЗАДЕРЖКА</span></div><div class="metric-val" id="ping">— <span>мс</span></div><div class="mini"><i id="pingbar"></i></div></div>
 <div class="metric"><div class="metric-head"><span>⌁ JITTER</span><span>РАЗБРОС</span></div><div class="metric-val" id="jitter">— <span>мс</span></div><div class="mini"><i id="jitterbar"></i></div></div>
 </div></section>
-<section class="details"><div class="glass detail"><span>Стабильность</span><b id="quality">Не проверена</b></div><div class="glass detail"><span>Сервер</span><b> ECHO · AUTO</b></div><div class="glass detail"><span>Протокол</span><b>HTTPS</b></div></section>
+<section class="details"><div class="glass detail"><span>Стабильность</span><b id="quality">Не проверена</b></div><div class="glass detail"><span>Сервер</span><b>ECHO · AUTO</b></div><div class="glass detail"><span>Протокол</span><b>HTTPS</b></div></section>
 <footer class="foot"><span>© ECHO NETMETER · Независимый тест соединения</span><span>Результат зависит от маршрута до сервера и нагрузки сети</span></footer>
 </main><script>
 const $ = id => document.getElementById(id);
-const fmt = n => Number.isFinite(n) ? (n >= 100 ? Math.round(n) : n.toFixed(1)) : "—";
+const fmt = n => Number.isFinite(n) ? (n >= 100 ? String(Math.round(n)) : n.toFixed(1)) : "—";
 const set = (id, value, unit) => { $(id).innerHTML = String(value) + " <span>" + unit + "</span>"; };
 const bar = (id, value, max) => { $(id).style.width = Math.min(100, Math.max(2, value / max * 100)) + "%"; };
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+// bytes over milliseconds -> megabits per second
+const mbps = (bytes, ms) => ms > 0 ? bytes * 8 / ms / 1000 : 0;
+
+const PING_SAMPLES = 8;
+const DOWNLOAD_MS = 7000;            // time box for the download phase
+const DOWNLOAD_WARMUP_MS = 1000;     // ignore TCP slow start when calculating the final speed
+const DOWNLOAD_STREAMS = 3;
+const DOWNLOAD_FILE_BYTES = 16 * 1024 * 1024;
+const DOWNLOAD_MAX_BYTES = 120 * 1024 * 1024;
+const UPLOAD_MS = 6000;              // time box for the upload phase
+const UPLOAD_STREAMS = 3;
+const UPLOAD_MIN_CHUNK = 128 * 1024;
+const UPLOAD_MAX_CHUNK = 6 * 1024 * 1024; // server limit is 8 MB per request
+const UPLOAD_MAX_BYTES = 64 * 1024 * 1024;
+const uploadPayload = new Uint8Array(UPLOAD_MAX_CHUNK);
+
 let busy = false;
 
 function resetResults() {
   $("speed").textContent = "—";
-  for (const [id, unit] of [["down","Мбит/с"],["up","Мбит/с"],["ping","мс"],["jitter","мс"]]) set(id, "—", unit);
-  for (const id of ["downbar","upbar","pingbar","jitterbar"]) $(id).style.width = "0%";
+  for (const [id, unit] of [["down", "Мбит/с"], ["up", "Мбит/с"], ["ping", "мс"], ["jitter", "мс"]]) set(id, "—", unit);
+  for (const id of ["downbar", "upbar", "pingbar", "jitterbar"]) $(id).style.width = "0%";
   $("quality").textContent = "Не проверена";
 }
 
-async function request(url, options = {}, timeoutMs = 30000) {
+async function request(url, options = {}, timeoutMs = 15000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -53,31 +71,125 @@ async function pingOnce() {
   return performance.now() - started;
 }
 
-async function measureDownload() {
-  const bytes = 12 * 1024 * 1024;
-  const started = performance.now();
-  const response = await request("/api/download?bytes=" + bytes + "&t=" + Date.now(), {}, 45000);
-  if (!response.ok) throw new Error("Не удалось скачать тестовый файл (HTTP " + response.status + ")");
-  const data = await response.arrayBuffer();
-  if (data.byteLength !== bytes) throw new Error("Сервер передал неполный файл");
-  const seconds = (performance.now() - started) / 1000;
-  return data.byteLength * 8 / seconds / 1e6;
+// Several parallel streams for a fixed time. Speed is counted after the warm-up window.
+async function measureDownload(onLive) {
+  const controller = new AbortController();
+  let finished = false;
+  let failure = null;
+  let received = 0;
+  let firstByte = 0;
+  let mark = null;
+  let lastLive = 0;
+
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    controller.abort();
+  };
+  const timer = setTimeout(finish, DOWNLOAD_MS);
+
+  const worker = async () => {
+    try {
+      while (!finished) {
+        const response = await fetch("/api/download?bytes=" + DOWNLOAD_FILE_BYTES + "&t=" + Date.now() + Math.random(), {
+          cache: "no-store",
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error("Не удалось скачать тестовый файл (HTTP " + response.status + ")");
+        const reader = response.body.getReader();
+        while (!finished) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          const now = performance.now();
+          received += value.byteLength;
+          if (!firstByte) firstByte = now;
+          if (!mark && now - firstByte >= DOWNLOAD_WARMUP_MS) mark = { time: now, bytes: received };
+          if (now - lastLive > 150) {
+            lastLive = now;
+            onLive(mbps(received, now - firstByte));
+          }
+          if (received >= DOWNLOAD_MAX_BYTES) finish();
+        }
+      }
+    } catch (error) {
+      if (!finished) {
+        failure = error;
+        finish();
+      }
+    }
+  };
+
+  await Promise.all(Array.from({ length: DOWNLOAD_STREAMS }, worker));
+  clearTimeout(timer);
+  if (failure) throw failure;
+  if (!received) throw new Error("Сервер не передал данные за отведённое время");
+
+  const end = performance.now();
+  const from = mark && end - mark.time >= 500 ? mark : { time: firstByte, bytes: 0 };
+  return mbps(received - from.bytes, end - from.time);
 }
 
-async function measureUpload() {
-  const bytes = 4 * 1024 * 1024;
-  const data = new Uint8Array(bytes);
+function sendChunk(bytes, onProgress) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/upload?t=" + Date.now() + Math.random());
+    xhr.setRequestHeader("Content-Type", "application/octet-stream");
+    xhr.timeout = 60000;
+    xhr.upload.onprogress = event => onProgress(event.loaded);
+    xhr.onload = () => {
+      if (xhr.status !== 200) return reject(new Error("Не удалось отправить тестовые данные (HTTP " + xhr.status + ")"));
+      try {
+        const result = JSON.parse(xhr.responseText);
+        if (result.ok && result.bytes === bytes) return resolve(bytes);
+      } catch (error) { /* falls through to the error below */ }
+      reject(new Error("Сервер получил не все тестовые данные"));
+    };
+    xhr.onerror = () => reject(new Error("Нет связи с сервером ECHO во время отправки"));
+    xhr.ontimeout = () => reject(new Error("Превышено время ожидания. Попробуйте ещё раз."));
+    xhr.send(uploadPayload.subarray(0, bytes));
+  });
+}
+
+// Chunk size adapts so every chunk takes about one second on any connection.
+async function measureUpload(onLive) {
   const started = performance.now();
-  const response = await request("/api/upload", {
-    method: "POST",
-    headers: { "Content-Type": "application/octet-stream" },
-    body: data
-  }, 45000);
-  if (!response.ok) throw new Error("Не удалось отправить тестовые данные (HTTP " + response.status + ")");
-  const result = await response.json();
-  if (!result.ok || result.bytes !== bytes) throw new Error("Сервер получил не все тестовые данные");
-  const seconds = (performance.now() - started) / 1000;
-  return bytes * 8 / seconds / 1e6;
+  let completed = 0;
+  let lastCompleted = started;
+  let lastLive = 0;
+  let failed = false;
+  const inflight = new Map();
+
+  const live = () => {
+    const now = performance.now();
+    if (now - lastLive < 150) return;
+    lastLive = now;
+    let sent = completed;
+    for (const loaded of inflight.values()) sent += loaded;
+    onLive(mbps(sent, now - started));
+  };
+
+  const worker = async id => {
+    let size = UPLOAD_MIN_CHUNK;
+    try {
+      while (!failed && performance.now() - started < UPLOAD_MS && completed < UPLOAD_MAX_BYTES) {
+        const t0 = performance.now();
+        inflight.set(id, 0);
+        await sendChunk(size, loaded => { inflight.set(id, loaded); live(); });
+        inflight.delete(id);
+        const t1 = performance.now();
+        completed += size;
+        lastCompleted = t1;
+        size = clamp(Math.round(size / Math.max(1, t1 - t0) * 1000), UPLOAD_MIN_CHUNK, UPLOAD_MAX_CHUNK);
+      }
+    } catch (error) {
+      failed = true;
+      throw error;
+    }
+  };
+
+  await Promise.all(Array.from({ length: UPLOAD_STREAMS }, (_, id) => worker(id)));
+  if (!completed) throw new Error("Сервер не принял тестовые данные");
+  return mbps(completed, lastCompleted - started);
 }
 
 async function run() {
@@ -97,12 +209,13 @@ async function run() {
     if (!healthData.ok) throw new Error("Сервер не подтвердил готовность");
 
     $("phase").textContent = "PING";
+    await pingOnce(); // warm-up: the first request also opens the connection, so it is not counted
     const samples = [];
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < PING_SAMPLES; i++) {
       samples.push(await pingOnce());
-      await new Promise(resolve => setTimeout(resolve, 100));
+      await sleep(100);
     }
-    const avg = samples.reduce((a,b) => a+b, 0) / samples.length;
+    const avg = samples.reduce((a, b) => a + b, 0) / samples.length;
     const jitter = samples.slice(1).reduce((sum, value, i) => sum + Math.abs(value - samples[i]), 0) / (samples.length - 1);
     set("ping", fmt(avg), "мс");
     set("jitter", fmt(jitter), "мс");
@@ -110,13 +223,19 @@ async function run() {
     bar("jitterbar", Math.max(0, 50 - jitter), 50);
 
     $("phase").textContent = "DOWNLOAD";
-    const download = await measureDownload();
+    const download = await measureDownload(value => {
+      $("speed").textContent = fmt(value);
+      bar("downbar", value, 500);
+    });
     set("down", fmt(download), "Мбит/с");
     bar("downbar", download, 500);
     $("speed").textContent = fmt(download);
 
     $("phase").textContent = "UPLOAD";
-    const upload = await measureUpload();
+    const upload = await measureUpload(value => {
+      $("speed").textContent = fmt(value);
+      bar("upbar", value, 200);
+    });
     set("up", fmt(upload), "Мбит/с");
     bar("upbar", upload, 200);
     $("speed").textContent = fmt(upload);
@@ -126,9 +245,13 @@ async function run() {
     $("phase").textContent = "ТЕСТ ЗАВЕРШЁН";
     $("hint").textContent = "Готово · " + new Date().toLocaleTimeString("ru-RU") + " · сервер ECHO";
   } catch (error) {
-    resetResults();
+    // Keep the numbers that were already measured, only mark the failure.
+    $("speed").textContent = "—";
     $("phase").textContent = "ОШИБКА";
-    $("hint").textContent = error.name === "AbortError" ? "Превышено время ожидания. Попробуйте ещё раз." : (error.message || "Неизвестная ошибка");
+    let message = error.message || "Неизвестная ошибка";
+    if (error.name === "AbortError") message = "Превышено время ожидания. Попробуйте ещё раз.";
+    else if (error instanceof TypeError) message = "Нет связи с сервером ECHO. Проверьте интернет и попробуйте ещё раз.";
+    $("hint").textContent = message;
     $("quality").textContent = "Нет данных";
     console.error("Netmeter test failed:", error);
   } finally {
