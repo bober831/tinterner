@@ -22,15 +22,121 @@ h1{font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-.045em;margin
 <section class="details"><div class="glass detail"><span>Стабильность</span><b id="quality">Не проверена</b></div><div class="glass detail"><span>Сервер</span><b> ECHO · AUTO</b></div><div class="glass detail"><span>Протокол</span><b>HTTPS</b></div></section>
 <footer class="foot"><span>© ECHO NETMETER · Независимый тест соединения</span><span>Результат зависит от маршрута до сервера и нагрузки сети</span></footer>
 </main><script>
-const $=id=>document.getElementById(id);const fmt=n=>Number.isFinite(n)?(n>=100?Math.round(n):n.toFixed(1)):"—";const set=(id,v,unit)=>$(id).innerHTML=v+' <span>'+unit+'</span>';const bar=(id,v,max)=>$(id).style.width=Math.min(100,Math.max(2,v/max*100))+'%';let busy=false;
-async function pingOnce(){const t=performance.now();const r=await fetch('/api/ping?x='+Math.random(),{cache:'no-store'});if(!r.ok)throw Error('Сервер не отвечает');await r.json();return performance.now()-t}
-async function measureDownload(){const bytes=12*1024*1024,t=performance.now();const r=await fetch('/api/download?bytes='+bytes+'&x='+Math.random(),{cache:'no-store'});if(!r.ok)throw Error('Ошибка загрузки');const data=await r.arrayBuffer();return data.byteLength*8/((performance.now()-t)/1000)/1e6}
-async function measureUpload(){const bytes=4*1024*1024;const data=new Uint8Array(bytes);for(let i=0;i<bytes;i+=65536)data[i]=i%251;const t=performance.now();const r=await fetch('/api/upload?x='+Math.random(),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:data});if(!r.ok)throw Error('Ошибка отправки');await r.json();return bytes*8/((performance.now()-t)/1000)/1e6}
-async function run(){if(busy)return;busy=true;$('start').disabled=true;$('start').textContent='ТЕСТИРОВАНИЕ…';$('hint').textContent='Не закрывайте страницу во время измерения';$('quality').textContent='Измеряется';try{
- $('phase').textContent='ПРОВЕРКА PING';$('speed').textContent='…';const samples=[];for(let i=0;i<8;i++){samples.push(await pingOnce());await new Promise(r=>setTimeout(r,100))}const avg=samples.reduce((a,b)=>a+b,0)/samples.length;const jitter=Math.sqrt(samples.reduce((a,b)=>a+(b-avg)**2,0)/samples.length);set('ping',fmt(avg),'мс');set('jitter',fmt(jitter),'мс');bar('pingbar',Math.max(0,150-avg),150);bar('jitterbar',Math.max(0,50-jitter),50);
- $('phase').textContent='DOWNLOAD';const d=await measureDownload();set('down',fmt(d),'Мбит/с');bar('downbar',d,500);$('speed').textContent=fmt(d);
- $('phase').textContent='UPLOAD';const u=await measureUpload();set('up',fmt(u),'Мбит/с');bar('upbar',u,200);$('speed').textContent=fmt(u);
- const score=avg<40&&jitter<12?'Отличная':avg<90&&jitter<25?'Хорошая':'Нестабильная';$('quality').textContent=score;$('phase').textContent='ТЕСТ ЗАВЕРШЁН';$('hint').textContent='Измерение завершено · '+new Date().toLocaleTimeString('ru-RU');
- }catch(e){$('phase').textContent='ОШИБКА';$('hint').textContent=e.message+' · Попробуйте ещё раз';$('quality').textContent='Нет данных'}finally{busy=false;$('start').disabled=false;$('start').textContent='ПОВТОРИТЬ ТЕСТ'}}
-$('start').addEventListener('click',run);
+const $ = id => document.getElementById(id);
+const fmt = n => Number.isFinite(n) ? (n >= 100 ? Math.round(n) : n.toFixed(1)) : "—";
+const set = (id, value, unit) => { $(id).innerHTML = String(value) + " <span>" + unit + "</span>"; };
+const bar = (id, value, max) => { $(id).style.width = Math.min(100, Math.max(2, value / max * 100)) + "%"; };
+let busy = false;
+
+function resetResults() {
+  $("speed").textContent = "—";
+  for (const [id, unit] of [["down","Мбит/с"],["up","Мбит/с"],["ping","мс"],["jitter","мс"]]) set(id, "—", unit);
+  for (const id of ["downbar","upbar","pingbar","jitterbar"]) $(id).style.width = "0%";
+  $("quality").textContent = "Не проверена";
+}
+
+async function request(url, options = {}, timeoutMs = 30000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal, cache: "no-store" });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function pingOnce() {
+  const started = performance.now();
+  const response = await request("/api/ping?t=" + Date.now() + Math.random(), {}, 10000);
+  if (!response.ok) throw new Error("Сервер проверки недоступен (HTTP " + response.status + ")");
+  await response.json();
+  return performance.now() - started;
+}
+
+async function measureDownload() {
+  const bytes = 12 * 1024 * 1024;
+  const started = performance.now();
+  const response = await request("/api/download?bytes=" + bytes + "&t=" + Date.now(), {}, 45000);
+  if (!response.ok) throw new Error("Не удалось скачать тестовый файл (HTTP " + response.status + ")");
+  const data = await response.arrayBuffer();
+  if (data.byteLength !== bytes) throw new Error("Сервер передал неполный файл");
+  const seconds = (performance.now() - started) / 1000;
+  return data.byteLength * 8 / seconds / 1e6;
+}
+
+async function measureUpload() {
+  const bytes = 4 * 1024 * 1024;
+  const data = new Uint8Array(bytes);
+  const started = performance.now();
+  const response = await request("/api/upload", {
+    method: "POST",
+    headers: { "Content-Type": "application/octet-stream" },
+    body: data
+  }, 45000);
+  if (!response.ok) throw new Error("Не удалось отправить тестовые данные (HTTP " + response.status + ")");
+  const result = await response.json();
+  if (!result.ok || result.bytes !== bytes) throw new Error("Сервер получил не все тестовые данные");
+  const seconds = (performance.now() - started) / 1000;
+  return bytes * 8 / seconds / 1e6;
+}
+
+async function run() {
+  if (busy) return;
+  busy = true;
+  resetResults();
+  $("start").disabled = true;
+  $("start").textContent = "ТЕСТИРОВАНИЕ…";
+  $("hint").textContent = "Проверяем соединение с сервером ECHO";
+  $("quality").textContent = "Измеряется";
+
+  try {
+    $("phase").textContent = "ПРОВЕРКА СЕРВЕРА";
+    const health = await request("/api/health?t=" + Date.now(), {}, 10000);
+    if (!health.ok) throw new Error("Сервер ECHO недоступен (HTTP " + health.status + ")");
+    const healthData = await health.json();
+    if (!healthData.ok) throw new Error("Сервер не подтвердил готовность");
+
+    $("phase").textContent = "PING";
+    const samples = [];
+    for (let i = 0; i < 8; i++) {
+      samples.push(await pingOnce());
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    const avg = samples.reduce((a,b) => a+b, 0) / samples.length;
+    const jitter = samples.slice(1).reduce((sum, value, i) => sum + Math.abs(value - samples[i]), 0) / (samples.length - 1);
+    set("ping", fmt(avg), "мс");
+    set("jitter", fmt(jitter), "мс");
+    bar("pingbar", Math.max(0, 150 - avg), 150);
+    bar("jitterbar", Math.max(0, 50 - jitter), 50);
+
+    $("phase").textContent = "DOWNLOAD";
+    const download = await measureDownload();
+    set("down", fmt(download), "Мбит/с");
+    bar("downbar", download, 500);
+    $("speed").textContent = fmt(download);
+
+    $("phase").textContent = "UPLOAD";
+    const upload = await measureUpload();
+    set("up", fmt(upload), "Мбит/с");
+    bar("upbar", upload, 200);
+    $("speed").textContent = fmt(upload);
+
+    const quality = avg < 40 && jitter < 12 ? "Отличная" : avg < 90 && jitter < 25 ? "Хорошая" : "Нестабильная";
+    $("quality").textContent = quality;
+    $("phase").textContent = "ТЕСТ ЗАВЕРШЁН";
+    $("hint").textContent = "Готово · " + new Date().toLocaleTimeString("ru-RU") + " · сервер ECHO";
+  } catch (error) {
+    resetResults();
+    $("phase").textContent = "ОШИБКА";
+    $("hint").textContent = error.name === "AbortError" ? "Превышено время ожидания. Попробуйте ещё раз." : (error.message || "Неизвестная ошибка");
+    $("quality").textContent = "Нет данных";
+    console.error("Netmeter test failed:", error);
+  } finally {
+    busy = false;
+    $("start").disabled = false;
+    $("start").textContent = "ПОВТОРИТЬ ТЕСТ";
+  }
+}
+
+$("start").addEventListener("click", run);
 </script></body></html>
